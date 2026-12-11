@@ -25,7 +25,7 @@ export default function Navigation() {
               setCounter((c) => c + 1);
             }}
           >
-            {count}{" "}
+            {count}
           </button>
         </li>
       </ul>

@@ -1,4 +1,14 @@
+import { Metadata } from "next";
 import Navigation from "./components/navigation";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Next Movies",
+    default: "Next Movies",
+  },
+  description: "The bet Movies is on the best framework",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -6,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body suppressHydrationWarning>
         <Navigation />
         {children}
       </body>
