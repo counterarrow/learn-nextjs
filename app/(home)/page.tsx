@@ -1,12 +1,13 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Home",
 };
 
-const URL = "https://nomad-movies-2.nomadcoders.workers.dev/movies";
-
 const getMovies = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 5000));
+  //await new Promise((resolve) => setTimeout(resolve, 1000));
   console.log("I'm fetching!");
+  const URL = `https://nomad-movies-2.nomadcoders.workers.dev/movies`;
   const response = await fetch(URL);
   const json = await response.json();
   return json;
@@ -14,5 +15,15 @@ const getMovies = async () => {
 
 export default async function HomePage() {
   const movies = await getMovies();
-  return <div>{JSON.stringify(movies)}</div>;
+  return (
+    <div>
+      <ul>
+        {movies.map((movie) => (
+          <li key={movie.id}>
+            <Link href={`/movies/${movie.id}`}>{movie.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
