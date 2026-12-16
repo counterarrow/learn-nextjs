@@ -1,3 +1,5 @@
+import styles from "../styles/movie-videos.module.css";
+
 const getVideos = async (id: string) => {
   const URL = `https://nomad-movies-2.nomadcoders.workers.dev/movies/${id}/videos`;
   const response = await fetch(URL);
@@ -10,5 +12,11 @@ const getVideos = async (id: string) => {
 
 export default async function MovieVideos({ id }: { id: string }) {
   const videos = await getVideos(id);
-  return <h6>{JSON.stringify(videos)}</h6>;
+  return (
+    <div className={styles.container}>
+      {videos.map((video) => (
+        <iframe key={video.id} src={`https://youtube.com/embed/${video.key}`} />
+      ))}
+    </div>
+  );
 }

@@ -1,3 +1,5 @@
+import styles from "../styles/movie-info.module.css";
+
 export interface IMovie {
   adult: boolean;
   backdrop_path: string;
@@ -14,6 +16,7 @@ export interface IMovie {
   video: boolean;
   vote_average: number;
   vote_count: number;
+  homepage: string;
 }
 
 function isMovie(value: unknown): value is IMovie {
@@ -27,7 +30,7 @@ function isMovie(value: unknown): value is IMovie {
   );
 }
 
-const getMovie = async (id: string): Promise<IMovie> => {
+export const getMovie = async (id: string): Promise<IMovie> => {
   const URL = `https://nomad-movies-2.nomadcoders.workers.dev/movies/${id}`;
   const response = await fetch(URL);
   if (!response.ok) {
@@ -42,5 +45,15 @@ const getMovie = async (id: string): Promise<IMovie> => {
 
 export default async function MovieInfo({ id }: { id: string }) {
   const movie = await getMovie(id);
-  return <h6>{JSON.stringify(movie)}</h6>;
+  return (
+    <div className={styles.container}>
+      <img src={movie.poster_path} className={styles.poster} />
+      <h1 className={styles.title}>{movie.title}</h1>
+      <h3>⭐ {movie.vote_average}</h3>
+      <p className={styles.info}>{movie.overview}</p>
+      <a href={movie.homepage} target={"_blank"}>
+        Homepage ➡️
+      </a>
+    </div>
+  );
 }
